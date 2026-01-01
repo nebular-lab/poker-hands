@@ -1,4 +1,8 @@
+import { config } from "dotenv";
 import { afterEach, beforeAll, vi } from "vitest";
+
+// Load .env.test for test environment
+config({ path: ".env.test" });
 
 // Mock Next.js cookies - must be before any imports that use it
 vi.mock("next/headers", () => ({
