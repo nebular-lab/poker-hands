@@ -11,8 +11,30 @@ const dirname =
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@": path.join(dirname, "src"),
+    },
+  },
   test: {
     projects: [
+      // Unit/Integration tests
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+          exclude: ["node_modules", ".storybook"],
+          environment: "node",
+          setupFiles: ["./src/test/setup.ts"],
+        },
+        resolve: {
+          alias: {
+            "@": path.join(dirname, "src"),
+          },
+        },
+      },
+      // Storybook tests
       {
         extends: true,
         plugins: [
