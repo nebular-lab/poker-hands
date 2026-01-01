@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { createTestUser } from "@/test/db";
-import { createMockAuthUser, setMockAuthUser } from "@/test/mocks/supabase";
+import {
+  createMockAuthUser,
+  generateTestUUID,
+  setMockAuthUser,
+} from "@/test/mocks/supabase";
 import {
   getAuthenticatedUser,
   requireAuth,
@@ -22,7 +26,8 @@ describe("auth", () => {
     });
 
     it("returns auth user with null userId when authenticated but not registered", async () => {
-      const mockAuthUser = createMockAuthUser({ id: "auth-user-123" });
+      const authId = generateTestUUID();
+      const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
       const result = await getAuthenticatedUser();
@@ -30,14 +35,14 @@ describe("auth", () => {
       expect(result.success).toBe(true);
       if (result.success) {
         expect(result.data).not.toBeNull();
-        expect(result.data?.authId).toBe("auth-user-123");
+        expect(result.data?.authId).toBe(authId);
         expect(result.data?.userId).toBeNull();
         expect(result.data?.displayName).toBe("Test User");
       }
     });
 
     it("returns registered user with userId when fully registered", async () => {
-      const authId = "registered-user-123";
+      const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
@@ -59,7 +64,7 @@ describe("auth", () => {
     });
 
     it("returns user with null userId when registration incomplete", async () => {
-      const authId = "incomplete-user-123";
+      const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
@@ -95,14 +100,15 @@ describe("auth", () => {
     });
 
     it("returns authenticated user when logged in", async () => {
-      const mockAuthUser = createMockAuthUser({ id: "auth-123" });
+      const authId = generateTestUUID();
+      const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
       const result = await requireAuth();
 
       expect(result.success).toBe(true);
       if (result.success) {
-        expect(result.data.authId).toBe("auth-123");
+        expect(result.data.authId).toBe(authId);
       }
     });
   });
@@ -120,7 +126,8 @@ describe("auth", () => {
     });
 
     it("returns error when authenticated but not registered", async () => {
-      const mockAuthUser = createMockAuthUser({ id: "unregistered-123" });
+      const authId = generateTestUUID();
+      const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
       const result = await requireRegistration();
@@ -133,7 +140,7 @@ describe("auth", () => {
     });
 
     it("returns error when registration is incomplete (userId is null)", async () => {
-      const authId = "incomplete-reg-123";
+      const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
@@ -152,7 +159,7 @@ describe("auth", () => {
     });
 
     it("returns registered user when fully registered", async () => {
-      const authId = "fully-registered-123";
+      const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
@@ -177,7 +184,7 @@ describe("auth", () => {
     it("returns error when not authenticated", async () => {
       setMockAuthUser(null);
 
-      const result = await requireOwner("some-resource-owner-id");
+      const result = await requireOwner(generateTestUUID());
 
       expect(result.success).toBe(false);
       if (!result.success) {
@@ -186,10 +193,11 @@ describe("auth", () => {
     });
 
     it("returns error when authenticated but not registered", async () => {
-      const mockAuthUser = createMockAuthUser({ id: "unregistered-owner" });
+      const authId = generateTestUUID();
+      const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
-      const result = await requireOwner("unregistered-owner");
+      const result = await requireOwner(authId);
 
       expect(result.success).toBe(false);
       if (!result.success) {
@@ -198,7 +206,7 @@ describe("auth", () => {
     });
 
     it("returns error when user is not the resource owner", async () => {
-      const authId = "user-not-owner-123";
+      const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 
@@ -208,7 +216,8 @@ describe("auth", () => {
         displayName: "Not Owner",
       });
 
-      const result = await requireOwner("different-owner-id");
+      const differentOwnerId = generateTestUUID();
+      const result = await requireOwner(differentOwnerId);
 
       expect(result.success).toBe(false);
       if (!result.success) {
@@ -218,7 +227,7 @@ describe("auth", () => {
     });
 
     it("returns user when user is the resource owner", async () => {
-      const authId = "owner-123";
+      const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
 

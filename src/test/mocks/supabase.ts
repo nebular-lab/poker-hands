@@ -14,11 +14,22 @@ export function setMockAuthUser(user: User | null): void {
 }
 
 /**
+ * Generate a valid UUID v4 for testing
+ */
+export function generateTestUUID(): string {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+/**
  * Create a mock Supabase auth user
  */
 export function createMockAuthUser(overrides?: Partial<User>): User {
   return {
-    id: "test-auth-id-123",
+    id: overrides?.id || generateTestUUID(),
     aud: "authenticated",
     role: "authenticated",
     email: "test@example.com",
