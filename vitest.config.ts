@@ -27,6 +27,7 @@ export default defineConfig({
           exclude: ["node_modules", ".storybook"],
           environment: "node",
           setupFiles: ["./src/test/setup.ts"],
+          fileParallelism: false, // DBを共有するため順次実行
         },
         resolve: {
           alias: {
