@@ -14,7 +14,7 @@ import {
 
 describe("auth", () => {
   describe("getAuthenticatedUser", () => {
-    it("returns null when not authenticated", async () => {
+    it("未認証の場合はnullを返す", async () => {
       setMockAuthUser(null);
 
       const result = await getAuthenticatedUser();
@@ -25,7 +25,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns auth user with null userId when authenticated but not registered", async () => {
+    it("認証済みだが未登録の場合はuserIdがnullのユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -41,7 +41,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns registered user with userId when fully registered", async () => {
+    it("登録済みの場合はuserIdを含むユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -63,7 +63,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns user with null userId when registration incomplete", async () => {
+    it("登録が未完了の場合はuserIdがnullのユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -87,7 +87,7 @@ describe("auth", () => {
   });
 
   describe("requireAuth", () => {
-    it("returns error when not authenticated", async () => {
+    it("未認証の場合はエラーを返す", async () => {
       setMockAuthUser(null);
 
       const result = await requireAuth();
@@ -99,7 +99,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns authenticated user when logged in", async () => {
+    it("ログイン済みの場合は認証ユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -114,7 +114,7 @@ describe("auth", () => {
   });
 
   describe("requireRegistration", () => {
-    it("returns error when not authenticated", async () => {
+    it("未認証の場合はエラーを返す", async () => {
       setMockAuthUser(null);
 
       const result = await requireRegistration();
@@ -125,7 +125,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns error when authenticated but not registered", async () => {
+    it("認証済みだが未登録の場合はエラーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -139,7 +139,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns error when registration is incomplete (userId is null)", async () => {
+    it("登録が未完了（userIdがnull）の場合はエラーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -158,7 +158,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns registered user when fully registered", async () => {
+    it("登録済みの場合は登録ユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -181,7 +181,7 @@ describe("auth", () => {
   });
 
   describe("requireOwner", () => {
-    it("returns error when not authenticated", async () => {
+    it("未認証の場合はエラーを返す", async () => {
       setMockAuthUser(null);
 
       const result = await requireOwner(generateTestUUID());
@@ -192,7 +192,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns error when authenticated but not registered", async () => {
+    it("認証済みだが未登録の場合はエラーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -205,7 +205,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns error when user is not the resource owner", async () => {
+    it("リソースの所有者でない場合はエラーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -226,7 +226,7 @@ describe("auth", () => {
       }
     });
 
-    it("returns user when user is the resource owner", async () => {
+    it("リソースの所有者の場合はユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);

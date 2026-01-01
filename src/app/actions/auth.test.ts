@@ -9,7 +9,7 @@ import { checkUserRegistration, getCurrentUser } from "./auth";
 
 describe("auth actions", () => {
   describe("getCurrentUser", () => {
-    it("returns null when not authenticated", async () => {
+    it("未認証の場合はnullを返す", async () => {
       setMockAuthUser(null);
 
       const result = await getCurrentUser();
@@ -20,7 +20,7 @@ describe("auth actions", () => {
       }
     });
 
-    it("returns auth user with null userId when authenticated but not registered", async () => {
+    it("認証済みだが未登録の場合はuserIdがnullのユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({
         id: authId,
@@ -40,7 +40,7 @@ describe("auth actions", () => {
       }
     });
 
-    it("returns registered user with userId when fully registered", async () => {
+    it("登録済みの場合はuserIdを含むユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({
         id: authId,
@@ -66,7 +66,7 @@ describe("auth actions", () => {
       }
     });
 
-    it("returns user with null userId when registration incomplete", async () => {
+    it("登録が未完了の場合はuserIdがnullのユーザーを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -90,7 +90,7 @@ describe("auth actions", () => {
   });
 
   describe("checkUserRegistration", () => {
-    it("returns isAuthenticated: false when not authenticated", async () => {
+    it("未認証の場合はisAuthenticated: falseを返す", async () => {
       setMockAuthUser(null);
 
       const result = await checkUserRegistration();
@@ -103,7 +103,7 @@ describe("auth actions", () => {
       }
     });
 
-    it("returns isRegistered: false for new auth user (not in public.users)", async () => {
+    it("新規認証ユーザー（public.usersに未登録）の場合はisRegistered: falseを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -118,7 +118,7 @@ describe("auth actions", () => {
       }
     });
 
-    it("returns isRegistered: false when user record exists but userId is null", async () => {
+    it("ユーザーレコードが存在するがuserIdがnullの場合はisRegistered: falseを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
@@ -139,7 +139,7 @@ describe("auth actions", () => {
       }
     });
 
-    it("returns isRegistered: true for registered user with userId", async () => {
+    it("登録済みユーザーの場合はisRegistered: trueを返す", async () => {
       const authId = generateTestUUID();
       const mockAuthUser = createMockAuthUser({ id: authId });
       setMockAuthUser(mockAuthUser);
