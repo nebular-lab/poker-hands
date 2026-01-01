@@ -20,7 +20,7 @@
     "supabase:stop": "supabase stop",
     "supabase:status": "supabase status",
     "supabase:reset": "supabase db reset",
-    "supabase:test:start": "set -a && . ./supabase/.env.test && set +a && supabase start",
+    "supabase:test:start": "set -a && . ./.env.test && set +a && supabase start",
     "supabase:test:stop": "supabase stop",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
