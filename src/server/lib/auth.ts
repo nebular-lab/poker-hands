@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { getAuthUser } from "@/lib/supabase/server";
+import { getAuthUser } from "@/lib/auth/get-auth-user";
 import {
   type ActionResult,
   type AppError,

@@ -26,25 +26,3 @@ export async function createClient() {
     },
   );
 }
-
-export async function getAuthUser() {
-  try {
-    const client = await createClient();
-    const {
-      data: { user },
-      error,
-    } = await client.auth.getUser();
-
-    // Handle invalid/expired tokens gracefully
-    if (error) {
-      console.warn("Auth error:", error.message);
-      return null;
-    }
-
-    return user;
-  } catch (error) {
-    // Catch any unexpected errors (e.g., network issues)
-    console.warn("Failed to get auth user:", error);
-    return null;
-  }
-}

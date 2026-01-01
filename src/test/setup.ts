@@ -12,9 +12,13 @@ vi.mock("next/headers", () => ({
   })),
 }));
 
-// Mock Supabase auth - uses dynamic import to get mock value
+// Mock Supabase client
 vi.mock("@/lib/supabase/server", () => ({
   createClient: vi.fn(),
+}));
+
+// Mock getAuthUser - uses dynamic import to get mock value
+vi.mock("@/lib/auth/get-auth-user", () => ({
   getAuthUser: vi.fn(async () => {
     const { getMockAuthUser } = await import("./mocks/supabase");
     return getMockAuthUser();
