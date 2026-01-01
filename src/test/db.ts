@@ -2,10 +2,11 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "@/server/db/schema";
 
-// Test database connection - uses test environment port (54332)
+// Test database connection
+// Uses DATABASE_URL from environment, or defaults to test port (54332)
 const connectionString =
   process.env.DATABASE_URL ||
-  "postgresql://postgres:postgres@127.0.0.1:54332/postgres";
+  `postgresql://postgres:postgres@127.0.0.1:${process.env.SUPABASE_DB_PORT || 54332}/postgres`;
 
 const testClient = postgres(connectionString, {
   prepare: false,

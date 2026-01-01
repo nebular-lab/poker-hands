@@ -20,8 +20,8 @@
     "supabase:stop": "supabase stop",
     "supabase:status": "supabase status",
     "supabase:reset": "supabase db reset",
-    "supabase:test:start": "cp supabase/config.test.toml supabase/config.toml.bak && cp supabase/config.test.toml supabase/config.toml && supabase start && mv supabase/config.toml.bak supabase/config.toml",
-    "supabase:test:stop": "supabase stop --project-id poker-hands-test",
+    "supabase:test:start": "set -a && . ./supabase/.env.test && set +a && supabase start",
+    "supabase:test:stop": "supabase stop",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
