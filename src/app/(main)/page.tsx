@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { checkUserRegistration } from "@/app/actions/auth";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -8,20 +7,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { getAuthenticatedUser } from "@/server/lib/auth";
 
 export default async function Home() {
-  const result = await checkUserRegistration();
+  const result = await getAuthenticatedUser();
+  const user = result.success ? result.data : null;
 
-  if (result.success) {
-    const { isAuthenticated, isRegistered, userId } = result.data;
-
-    if (isAuthenticated && isRegistered && userId) {
-      redirect(`/u/${userId}`);
-    }
-
-    if (isAuthenticated && !isRegistered) {
-      redirect("/register");
-    }
+  // 登録済みユーザーはユーザーページへ（ホームページ特有の振る舞い）
+  if (user?.userId) {
+    redirect(`/u/${user.userId}`);
   }
 
   return (
