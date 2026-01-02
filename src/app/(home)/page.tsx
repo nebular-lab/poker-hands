@@ -1,5 +1,9 @@
-import { redirect } from "next/navigation";
+"use client";
+
+import { LogIn } from "lucide-react";
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -7,16 +11,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getAuthenticatedUser } from "@/server/lib/auth";
+import { createClient } from "@/lib/supabase/client";
 
-export default async function Home() {
-  const result = await getAuthenticatedUser();
-  const user = result.success ? result.data : null;
+export default function Home() {
+  const [isLoading, setIsLoading] = useState(false);
 
-  // 登録済みユーザーはユーザーページへ（ホームページ特有の振る舞い）
-  if (user?.userId) {
-    redirect(`/u/${user.userId}`);
-  }
+  const handleGoogleLogin = async () => {
+    setIsLoading(true);
+    const supabase = createClient();
+    await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+  };
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center p-4 sm:p-8">
@@ -26,7 +35,7 @@ export default async function Home() {
             No-Limit Hold&apos;em
           </Badge>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            hand review note
+            Hand Review Note
           </h1>
           <p className="text-lg text-muted-foreground sm:text-xl">
             NLHEのハンドレビューを投稿・共有できるサイト
@@ -41,9 +50,15 @@ export default async function Home() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground">
-              右上のボタンからGoogleでログインしてください
-            </p>
+            <Button
+              onClick={handleGoogleLogin}
+              disabled={isLoading}
+              className="w-full"
+              size="lg"
+            >
+              <LogIn className="size-4" />
+              Googleでログイン
+            </Button>
           </CardContent>
         </Card>
       </div>
