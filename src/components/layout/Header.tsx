@@ -1,6 +1,6 @@
 "use client";
 
-import { LogIn } from "lucide-react";
+import { Loader2, LogIn } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
@@ -9,7 +9,14 @@ import { createClient } from "@/lib/supabase/client";
 
 const UserMenu = dynamic(
   () => import("@/components/layout/UserMenu").then((mod) => mod.UserMenu),
-  { ssr: false },
+  {
+    ssr: false,
+    loading: () => (
+      <Button variant="outline" size="icon" disabled>
+        <Loader2 className="size-4 animate-spin" />
+      </Button>
+    ),
+  },
 );
 
 interface HeaderProps {
