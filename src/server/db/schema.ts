@@ -93,7 +93,6 @@ export const hands = pgTable(
     smallBlind: numeric("small_blind", { precision: 10, scale: 2 }),
     bigBlind: numeric("big_blind", { precision: 10, scale: 2 }),
     ante: numeric("ante", { precision: 10, scale: 2 }),
-    unit: varchar("unit", { length: 10 }),
     playerCount: smallint("player_count"),
     heroPosition: smallint("hero_position"), // 0-9
     body: text("body"),

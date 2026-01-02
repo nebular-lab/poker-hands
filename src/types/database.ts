@@ -92,18 +92,6 @@ export const ACTIONS_WITH_AMOUNT: ActionType[] = [
 export const ACTIONS_WITHOUT_AMOUNT: ActionType[] = ["fold", "check"];
 
 /**
- * Unit for chip/money values
- */
-export type Unit = "dollar" | "yen" | "euro" | "point";
-
-export const UNIT_SYMBOLS: Record<Unit, string> = {
-  dollar: "$",
-  yen: "¥",
-  euro: "€",
-  point: "pt",
-};
-
-/**
  * Card suit
  */
 export type Suit = "s" | "h" | "d" | "c";

@@ -22,7 +22,6 @@ CREATE TABLE "hands" (
 	"small_blind" numeric(10, 2),
 	"big_blind" numeric(10, 2),
 	"ante" numeric(10, 2),
-	"unit" varchar(10),
 	"player_count" smallint,
 	"hero_position" smallint,
 	"body" text,

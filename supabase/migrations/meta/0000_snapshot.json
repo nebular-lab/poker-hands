@@ -1,5 +1,5 @@
 {
-  "id": "d24d2b98-880e-4f67-acda-1a9b08528ee6",
+  "id": "afbf435f-05a6-46ab-930d-1987935ebff0",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -243,12 +243,6 @@
         "ante": {
           "name": "ante",
           "type": "numeric(10, 2)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "unit": {
-          "name": "unit",
-          "type": "varchar(10)",
           "primaryKey": false,
           "notNull": false
         },

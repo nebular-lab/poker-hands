@@ -26,6 +26,7 @@
     "supabase:reset": "set -a && . ./.env.local && set +a && supabase db reset",
     "supabase:test:start": "set -a && . ./.env.test && set +a && supabase start",
     "supabase:test:stop": "set -a && . ./.env.test && set +a && supabase stop",
+    "supabase:test:reset": "set -a && . ./.env.test && set +a && supabase db reset",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
