@@ -8,9 +8,6 @@ import { type ActionResult, appError, err, ok } from "@/lib/types/result";
 import { db } from "@/server/db";
 import { users } from "@/server/db/schema";
 
-// Re-export getAuthUser for convenience
-export { getAuthUser } from "@/lib/auth/get-auth-user";
-
 /**
  * Current user information
  */

@@ -1,11 +1,19 @@
 "use client";
 
-import { LogIn, LogOut, Settings, User } from "lucide-react";
+import { ClipboardList, LogIn, LogOut, Settings, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { createClient } from "@/lib/supabase/client";
+import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   user: {
@@ -38,9 +46,6 @@ export function Header({ user }: HeaderProps) {
     router.refresh();
   };
 
-  const linkStyles =
-    "inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 h-9 text-sm font-medium transition-all hover:bg-muted hover:text-foreground";
-
   return (
     <header className="border-b border-border bg-background">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
@@ -48,38 +53,62 @@ export function Header({ user }: HeaderProps) {
           href="/"
           className="flex items-center gap-2 text-lg font-semibold"
         >
-          <span className="hidden sm:inline">PokerHandReview</span>
-          <span className="sm:hidden">PHR</span>
+          hand review note
         </Link>
 
         <nav className="flex items-center gap-1 sm:gap-2">
           {user ? (
-            <>
-              {user.userId && (
-                <Link href={`/u/${user.userId}`} className={linkStyles}>
-                  <User className="size-4" />
-                  <span className="hidden sm:inline">{user.displayName}</span>
-                </Link>
-              )}
-              <Link href="/settings" className={linkStyles}>
-                <Settings className="size-4" />
-                <span className="hidden sm:inline">Settings</span>
-              </Link>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleLogout}
-                disabled={isLoading}
-              >
-                <LogOut className="size-4" />
-                <span className="hidden sm:inline">Logout</span>
-              </Button>
-            </>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={(props) => (
+                  <Button {...props} variant="outline" size="icon">
+                    <User className="size-4" />
+                  </Button>
+                )}
+              />
+              <DropdownMenuContent align="end" className="min-w-48">
+                <div className="px-2 py-1.5">
+                  <p className="text-sm font-medium">{user.displayName}</p>
+                  {user.userId && (
+                    <p className="text-xs text-muted-foreground">
+                      @{user.userId}
+                    </p>
+                  )}
+                </div>
+                <DropdownMenuSeparator />
+                {user.userId && (
+                  <DropdownMenuItem
+                    render={({ className, ...props }) => (
+                      <Link
+                        {...props}
+                        href={`/u/${user.userId}`}
+                        className={cn(className, "whitespace-nowrap")}
+                      >
+                        <ClipboardList className="size-4" />
+                        ハンドレビューの管理
+                      </Link>
+                    )}
+                  />
+                )}
+                <DropdownMenuItem
+                  render={(props) => (
+                    <Link {...props} href="/settings">
+                      <Settings className="size-4" />
+                      設定
+                    </Link>
+                  )}
+                />
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout} disabled={isLoading}>
+                  <LogOut className="size-4" />
+                  ログアウト
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <Button onClick={handleGoogleLogin} disabled={isLoading}>
               <LogIn className="size-4" />
-              <span className="hidden sm:inline">Googleでログイン</span>
-              <span className="sm:hidden">Login</span>
+              Googleでログイン
             </Button>
           )}
         </nav>

@@ -24,12 +24,12 @@ const userIdSchema = z
 
 /**
  * Display name validation schema
- * - 1-80 characters
+ * - 1-10 characters
  */
 const displayNameSchema = z
   .string()
   .min(1, "表示名を入力してください")
-  .max(80, "表示名は80文字以内で入力してください");
+  .max(10, "表示名は10文字以内で入力してください");
 
 /**
  * Register user input schema

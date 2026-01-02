@@ -1,0 +1,16 @@
+{
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "cSpell.words": ["postflop", "preflop", "shadcn", "SUPABASE"],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
+  },
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.formatOnSave": true,
+  "tailwindCSS.classFunctions": ["cn", "classNames", "clsx", "cva"],
+  "tailwindCSS.experimental.configFile": "./src/app/globals.css",
+  "editor.codeLens": true,
+  "typescript.referencesCodeLens.enabled": true
+}
