@@ -6,8 +6,35 @@
  * - Each action adds to the pot based on action type
  */
 
+import { z } from "zod";
 import type { ActionType } from "@/types/database";
-import { actionRequiresAmount } from "./actions";
+import { ActionTypeSchema, actionRequiresAmount } from "./actions";
+
+// ============================================================================
+// Zod Schemas
+// ============================================================================
+
+/**
+ * Schema for game settings
+ */
+export const GameSettingsSchema = z.object({
+  smallBlind: z.number().positive(),
+  bigBlind: z.number().positive(),
+  ante: z.number().positive().nullable().optional(),
+  playerCount: z.number().int().min(2).max(10),
+});
+
+/**
+ * Schema for street action
+ */
+export const StreetActionSchema = z.object({
+  action: ActionTypeSchema,
+  amount: z.number().positive().nullable().optional(),
+});
+
+// ============================================================================
+// Types (inferred from Zod schemas)
+// ============================================================================
 
 /**
  * Game settings for pot calculation
@@ -26,6 +53,10 @@ export interface StreetAction {
   action: ActionType;
   amount?: number | null;
 }
+
+// ============================================================================
+// Calculation Functions
+// ============================================================================
 
 /**
  * Calculate the initial pot (before any action on preflop)

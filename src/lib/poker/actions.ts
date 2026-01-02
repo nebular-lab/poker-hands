@@ -10,6 +10,7 @@
  * - allin: Player bets all remaining chips
  */
 
+import { z } from "zod";
 import type { ActionType, StreetType } from "@/types/database";
 import {
   ACTIONS_WITH_AMOUNT,
@@ -20,6 +21,59 @@ import {
 // Re-export for convenience
 export { ACTIONS_WITH_AMOUNT, ACTIONS_WITHOUT_AMOUNT, STREET_ORDER };
 export type { ActionType, StreetType };
+
+// ============================================================================
+// Zod Schemas
+// ============================================================================
+
+/**
+ * Schema for action type
+ */
+export const ActionTypeSchema = z.enum([
+  "fold",
+  "check",
+  "call",
+  "bet",
+  "raise",
+  "allin",
+]);
+
+/**
+ * Schema for street type
+ */
+export const StreetTypeSchema = z.enum(["preflop", "flop", "turn", "river"]);
+
+/**
+ * Schema for action with amount (call, bet, raise, allin)
+ */
+export const ActionWithAmountSchema = z.object({
+  action: z.enum(["call", "bet", "raise", "allin"]),
+  amount: z.number().positive(),
+});
+
+/**
+ * Schema for action without amount (fold, check)
+ */
+export const ActionWithoutAmountSchema = z.object({
+  action: z.enum(["fold", "check"]),
+  amount: z.null().optional(),
+});
+
+/**
+ * Schema for any valid action
+ */
+export const ActionSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("fold"), amount: z.null().optional() }),
+  z.object({ action: z.literal("check"), amount: z.null().optional() }),
+  z.object({ action: z.literal("call"), amount: z.number().positive() }),
+  z.object({ action: z.literal("bet"), amount: z.number().positive() }),
+  z.object({ action: z.literal("raise"), amount: z.number().positive() }),
+  z.object({ action: z.literal("allin"), amount: z.number().positive() }),
+]);
+
+// ============================================================================
+// Constants
+// ============================================================================
 
 /**
  * All valid action types
@@ -32,6 +86,10 @@ export const ALL_ACTIONS: ActionType[] = [
   "raise",
   "allin",
 ];
+
+// ============================================================================
+// Validation Functions (using Zod)
+// ============================================================================
 
 /**
  * Check if an action requires an amount
@@ -48,7 +106,7 @@ export function actionRequiresAmount(action: ActionType): boolean {
  * @returns true if valid action type
  */
 export function isValidActionType(action: string): action is ActionType {
-  return ALL_ACTIONS.includes(action as ActionType);
+  return ActionTypeSchema.safeParse(action).success;
 }
 
 /**
@@ -61,10 +119,7 @@ export function isValidActionAmount(
   action: ActionType,
   amount: number | null | undefined,
 ): boolean {
-  if (actionRequiresAmount(action)) {
-    return typeof amount === "number" && amount > 0;
-  }
-  return amount === null || amount === undefined;
+  return ActionSchema.safeParse({ action, amount }).success;
 }
 
 /**
@@ -73,7 +128,7 @@ export function isValidActionAmount(
  * @returns true if valid street type
  */
 export function isValidStreetType(street: string): street is StreetType {
-  return STREET_ORDER.includes(street as StreetType);
+  return StreetTypeSchema.safeParse(street).success;
 }
 
 /**

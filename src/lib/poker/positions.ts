@@ -14,6 +14,7 @@
  * - 9: SB (Small Blind, always present)
  */
 
+import { z } from "zod";
 import type { PlayerCount, Position, PositionName } from "@/types/database";
 import {
   POSITION_NAMES,
@@ -23,6 +24,67 @@ import {
 // Re-export for convenience
 export { POSITION_NAMES, VALID_POSITIONS_BY_PLAYER_COUNT };
 export type { PlayerCount, Position, PositionName };
+
+// ============================================================================
+// Zod Schemas
+// ============================================================================
+
+/**
+ * Schema for position number (0-9)
+ */
+export const PositionSchema = z
+  .number()
+  .int()
+  .min(0)
+  .max(9)
+  .transform((val) => val as Position);
+
+/**
+ * Schema for player count (2-10)
+ */
+export const PlayerCountSchema = z
+  .number()
+  .int()
+  .min(2)
+  .max(10)
+  .transform((val) => val as PlayerCount);
+
+/**
+ * Schema for position name
+ */
+export const PositionNameSchema = z.enum([
+  "BTN",
+  "CO",
+  "HJ",
+  "LJ",
+  "MP",
+  "UTG+2",
+  "UTG+1",
+  "UTG",
+  "BB",
+  "SB",
+]);
+
+/**
+ * Create a schema that validates a position is valid for a given player count
+ * @param playerCount - Number of players
+ * @returns Zod schema for valid positions
+ */
+export function createPositionForPlayerCountSchema(playerCount: PlayerCount) {
+  const validPositions = VALID_POSITIONS_BY_PLAYER_COUNT[playerCount];
+  return z
+    .number()
+    .int()
+    .refine(
+      (val) => validPositions.includes(val as Position),
+      `Invalid position for ${playerCount} players`,
+    )
+    .transform((val) => val as Position);
+}
+
+// ============================================================================
+// Validation Functions (using Zod)
+// ============================================================================
 
 /**
  * Get the position name for a position number
@@ -59,8 +121,11 @@ export function isValidPosition(
   position: number,
   playerCount: number,
 ): boolean {
-  const validPositions = getValidPositions(playerCount);
-  return validPositions.includes(position as Position);
+  if (!isValidPlayerCount(playerCount)) {
+    return false;
+  }
+  const schema = createPositionForPlayerCountSchema(playerCount);
+  return schema.safeParse(position).success;
 }
 
 /**
@@ -71,7 +136,7 @@ export function isValidPosition(
 export function isValidPlayerCount(
   playerCount: number,
 ): playerCount is PlayerCount {
-  return Number.isInteger(playerCount) && playerCount >= 2 && playerCount <= 10;
+  return PlayerCountSchema.safeParse(playerCount).success;
 }
 
 /**
