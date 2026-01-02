@@ -55,7 +55,9 @@ export const CheckUserRegistrationSchema = z.object({
   authUserId: z.string().uuid(),
 });
 
-export type CheckUserRegistrationInput = z.infer<typeof CheckUserRegistrationSchema>;
+export type CheckUserRegistrationInput = z.infer<
+  typeof CheckUserRegistrationSchema
+>;
 
 export type CheckUserRegistrationResponse = Result<{
   isRegistered: boolean;
@@ -76,7 +78,9 @@ export const RegisterUserSchema = z.object({
     .regex(/^[a-zA-Z0-9_]+$/),
   displayName: z.string().min(1).max(20),
   termsAgreed: z.literal(true, { message: "利用規約に同意してください" }),
-  privacyAgreed: z.literal(true, { message: "プライバシーポリシーに同意してください" }),
+  privacyAgreed: z.literal(true, {
+    message: "プライバシーポリシーに同意してください",
+  }),
 });
 
 export type RegisterUserInput = z.infer<typeof RegisterUserSchema>;
@@ -171,26 +175,42 @@ export const PositionSchema = z.number().int().min(0).max(9);
 
 /** ポジション名 */
 export const PositionNameSchema = z.enum([
-  "BTN",   // 0
-  "CO",    // 1
-  "HJ",    // 2
-  "LJ",    // 3
-  "MP",    // 4
+  "BTN", // 0
+  "CO", // 1
+  "HJ", // 2
+  "LJ", // 3
+  "MP", // 4
   "UTG+2", // 5
   "UTG+1", // 6
-  "UTG",   // 7
-  "BB",    // 8
-  "SB",    // 9
+  "UTG", // 7
+  "BB", // 8
+  "SB", // 9
 ]);
 
 /** アクション */
 export const ActionSchema = z.discriminatedUnion("action", [
   z.object({ position: PositionSchema, action: z.literal("fold") }),
   z.object({ position: PositionSchema, action: z.literal("check") }),
-  z.object({ position: PositionSchema, action: z.literal("call"), amount: z.number().positive() }),
-  z.object({ position: PositionSchema, action: z.literal("bet"), amount: z.number().positive() }),
-  z.object({ position: PositionSchema, action: z.literal("raise"), amount: z.number().positive() }),
-  z.object({ position: PositionSchema, action: z.literal("allin"), amount: z.number().positive() }),
+  z.object({
+    position: PositionSchema,
+    action: z.literal("call"),
+    amount: z.number().positive(),
+  }),
+  z.object({
+    position: PositionSchema,
+    action: z.literal("bet"),
+    amount: z.number().positive(),
+  }),
+  z.object({
+    position: PositionSchema,
+    action: z.literal("raise"),
+    amount: z.number().positive(),
+  }),
+  z.object({
+    position: PositionSchema,
+    action: z.literal("allin"),
+    amount: z.number().positive(),
+  }),
 ]);
 
 /** ストリート */
@@ -359,4 +379,3 @@ export type UserSettings = {
 
 /** localStorage キー */
 export const USER_SETTINGS_STORAGE_KEY = "poker-hands-user-settings";
-

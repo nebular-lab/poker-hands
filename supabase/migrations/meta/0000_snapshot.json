@@ -91,12 +91,8 @@
           "name": "comments_hand_id_hands_id_fk",
           "tableFrom": "comments",
           "tableTo": "hands",
-          "columnsFrom": [
-            "hand_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["hand_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -104,12 +100,8 @@
           "name": "comments_author_id_users_id_fk",
           "tableFrom": "comments",
           "tableTo": "users",
-          "columnsFrom": [
-            "author_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["author_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -181,12 +173,8 @@
           "name": "follows_follower_id_users_id_fk",
           "tableFrom": "follows",
           "tableTo": "users",
-          "columnsFrom": [
-            "follower_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["follower_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -194,12 +182,8 @@
           "name": "follows_following_id_users_id_fk",
           "tableFrom": "follows",
           "tableTo": "users",
-          "columnsFrom": [
-            "following_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["following_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -207,10 +191,7 @@
       "compositePrimaryKeys": {
         "follows_follower_id_following_id_pk": {
           "name": "follows_follower_id_following_id_pk",
-          "columns": [
-            "follower_id",
-            "following_id"
-          ]
+          "columns": ["follower_id", "following_id"]
         }
       },
       "uniqueConstraints": {},
@@ -368,12 +349,8 @@
           "name": "hands_author_id_users_id_fk",
           "tableFrom": "hands",
           "tableTo": "users",
-          "columnsFrom": [
-            "author_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["author_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -442,12 +419,8 @@
           "name": "players_hand_id_hands_id_fk",
           "tableFrom": "players",
           "tableTo": "hands",
-          "columnsFrom": [
-            "hand_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["hand_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -457,10 +430,7 @@
         "players_hand_position_unique": {
           "name": "players_hand_position_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "hand_id",
-            "position"
-          ]
+          "columns": ["hand_id", "position"]
         }
       },
       "policies": {},
@@ -537,12 +507,8 @@
           "name": "street_actions_street_id_streets_id_fk",
           "tableFrom": "street_actions",
           "tableTo": "streets",
-          "columnsFrom": [
-            "street_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["street_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -616,12 +582,8 @@
           "name": "streets_hand_id_hands_id_fk",
           "tableFrom": "streets",
           "tableTo": "hands",
-          "columnsFrom": [
-            "hand_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["hand_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -631,10 +593,7 @@
         "streets_hand_type_unique": {
           "name": "streets_hand_type_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "hand_id",
-            "type"
-          ]
+          "columns": ["hand_id", "type"]
         }
       },
       "policies": {},
@@ -701,9 +660,7 @@
         "users_user_id_unique": {
           "name": "users_user_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "user_id"
-          ]
+          "columns": ["user_id"]
         }
       },
       "policies": {},

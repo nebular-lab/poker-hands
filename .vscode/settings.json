@@ -2,7 +2,7 @@
   "[markdown]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "cSpell.words": ["postflop", "preflop", "shadcn", "SUPABASE"],
+  "cSpell.words": ["cmdk", "postflop", "preflop", "shadcn", "SUPABASE"],
   "editor.codeActionsOnSave": {
     "source.fixAll.biome": "explicit",
     "source.organizeImports.biome": "explicit"
