@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("6. User Menu", () => {
-  test("TC-6.1: User menu display (registered user)", async ({ page }) => {
+test.describe("6. ユーザーメニュー", () => {
+  test("TC-6.1: ユーザーメニューの表示（登録済みユーザー）", async ({
+    page,
+  }) => {
     await page.goto("/home");
     await page.waitForLoadState("networkidle");
 
@@ -40,7 +42,7 @@ test.describe("6. User Menu", () => {
     }
   });
 
-  test("TC-6.2: User menu (unregistered user)", async ({ page }) => {
+  test("TC-6.2: ユーザーメニュー（未登録ユーザー）", async ({ page }) => {
     // Note: This test requires an authenticated but unregistered user
     // which is difficult to test without a fresh OAuth flow
     await page.goto("/register");
@@ -74,7 +76,7 @@ test.describe("6. User Menu", () => {
     }
   });
 
-  test("TC-6.3: Navigate to hand review management", async ({ page }) => {
+  test("TC-6.3: ハンドレビュー管理へのナビゲーション", async ({ page }) => {
     await page.goto("/home");
     await page.waitForLoadState("networkidle");
 

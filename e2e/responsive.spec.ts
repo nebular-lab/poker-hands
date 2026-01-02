@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("10. Responsive Design - Desktop", () => {
-  test("Desktop home page layout", async ({ page, context }) => {
+test.describe("10. レスポンシブデザイン - デスクトップ", () => {
+  test("デスクトップホームページレイアウト", async ({ page, context }) => {
     // Clear cookies for unauthenticated state
     await context.clearCookies();
 
@@ -23,8 +23,8 @@ test.describe("10. Responsive Design - Desktop", () => {
   });
 });
 
-test.describe("10. Responsive Design - Mobile", () => {
-  test("TC-10.1: Mobile home page display", async ({ page, context }) => {
+test.describe("10. レスポンシブデザイン - モバイル", () => {
+  test("TC-10.1: モバイルホームページ表示", async ({ page, context }) => {
     // Set mobile viewport
     await page.setViewportSize({ width: 375, height: 667 });
 
@@ -66,7 +66,7 @@ test.describe("10. Responsive Design - Mobile", () => {
     expect(fontSizeNum).toBeGreaterThanOrEqual(24); // At least 24px for h1
   });
 
-  test("TC-10.2: Mobile register form display", async ({ page }) => {
+  test("TC-10.2: モバイル登録フォーム表示", async ({ page }) => {
     // Set mobile viewport
     await page.setViewportSize({ width: 375, height: 667 });
 
@@ -95,8 +95,8 @@ test.describe("10. Responsive Design - Mobile", () => {
   });
 });
 
-test.describe("10. Responsive Design - Tablet", () => {
-  test("Tablet layout", async ({ page, context }) => {
+test.describe("10. レスポンシブデザイン - タブレット", () => {
+  test("タブレットレイアウト", async ({ page, context }) => {
     // Set tablet viewport
     await page.setViewportSize({ width: 768, height: 1024 });
 

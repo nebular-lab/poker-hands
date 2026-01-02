@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("4. User Registration Flow", () => {
-  test.describe("Access Control", () => {
-    test("TC-4.1: Register page redirects when unauthenticated", async ({
+test.describe("4. ユーザー登録フロー", () => {
+  test.describe("アクセス制御", () => {
+    test("TC-4.1: 未認証時に登録ページからリダイレクト", async ({
       page,
       context,
     }) => {
@@ -15,7 +15,7 @@ test.describe("4. User Registration Flow", () => {
       await expect(page).toHaveURL("/home");
     });
 
-    test("TC-4.2: Register page redirects when already registered", async ({
+    test("TC-4.2: 登録済みの場合に登録ページからリダイレクト", async ({
       page,
     }) => {
       // This test assumes the authenticated user is already registered
@@ -34,11 +34,11 @@ test.describe("4. User Registration Flow", () => {
     });
   });
 
-  test.describe("Registration Form", () => {
+  test.describe("登録フォーム", () => {
     // Note: These tests require an authenticated but unregistered user
     // In a real scenario, you'd need to set up a fresh auth state
 
-    test("TC-4.3: Registration form display", async ({ page }) => {
+    test("TC-4.3: 登録フォームの表示", async ({ page }) => {
       await page.goto("/register");
 
       // Wait for page to settle
@@ -64,7 +64,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.4: Username validation - minimum length", async ({ page }) => {
+    test("TC-4.4: ユーザー名バリデーション - 最小文字数", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {
@@ -79,9 +79,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.5: Username validation - invalid characters", async ({
-      page,
-    }) => {
+    test("TC-4.5: ユーザー名バリデーション - 無効な文字", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {
@@ -94,7 +92,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.6: Username duplicate check", async ({ page }) => {
+    test("TC-4.6: ユーザー名重複チェック", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {
@@ -115,7 +113,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.7: Username availability check", async ({ page }) => {
+    test("TC-4.7: ユーザー名利用可能チェック", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {
@@ -133,7 +131,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.8: Display name validation - required", async ({ page }) => {
+    test("TC-4.8: 表示名バリデーション - 必須", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {
@@ -149,7 +147,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.9: Display name validation - max length", async ({ page }) => {
+    test("TC-4.9: 表示名バリデーション - 最大文字数", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {
@@ -166,7 +164,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.10: Terms agreement required", async ({ page }) => {
+    test("TC-4.10: 利用規約同意が必要", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {
@@ -186,7 +184,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.11: Successful registration", async ({ page }) => {
+    test("TC-4.11: 登録成功", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {
@@ -226,7 +224,7 @@ test.describe("4. User Registration Flow", () => {
       }
     });
 
-    test("TC-4.12: Registration cancellation", async ({ page }) => {
+    test("TC-4.12: 登録キャンセル", async ({ page }) => {
       await page.goto("/register");
 
       if (page.url().includes("/register")) {

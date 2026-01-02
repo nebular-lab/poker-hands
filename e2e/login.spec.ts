@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("3. Login Flow", () => {
+test.describe("3. ログインフロー", () => {
   test.beforeEach(async ({ context }) => {
     // Clear all cookies to ensure unauthenticated state
     await context.clearCookies();
   });
 
-  test("TC-3.1: Login dialog display", async ({ page }) => {
+  test("TC-3.1: ログインダイアログの表示", async ({ page }) => {
     await page.goto("/home");
 
     // Click "はじめる" button (in main area to avoid multiple matches)
@@ -25,7 +25,7 @@ test.describe("3. Login Flow", () => {
     ).toBeVisible();
   });
 
-  test("TC-3.2: Google OAuth login initiates redirect", async ({ page }) => {
+  test("TC-3.2: Google OAuthログインでリダイレクト開始", async ({ page }) => {
     await page.goto("/home");
 
     // Click "はじめる" button
@@ -56,7 +56,7 @@ test.describe("3. Login Flow", () => {
     }
   });
 
-  test("TC-3.4: OAuth callback error handling", async ({ page }) => {
+  test("TC-3.4: OAuthコールバックエラーハンドリング", async ({ page }) => {
     // Simulate OAuth error callback
     await page.goto("/auth/callback?error=access_denied");
 
@@ -65,11 +65,11 @@ test.describe("3. Login Flow", () => {
   });
 });
 
-test.describe("3. Login Flow (Authenticated)", () => {
+test.describe("3. ログインフロー（認証済み）", () => {
   // These tests require authenticated state from setup
   // Skip if not authenticated
 
-  test("TC-3.3: Already authenticated user sees user menu", async ({
+  test("TC-3.3: 認証済みユーザーにはユーザーメニューが表示される", async ({
     page,
   }) => {
     await page.goto("/home");

@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("1. Static Pages (Unauthenticated)", () => {
+test.describe("1. 静的ページ（未認証）", () => {
   test.beforeEach(async ({ context }) => {
     // Clear all cookies to ensure unauthenticated state
     await context.clearCookies();
   });
 
-  test("TC-1.1: Home page display", async ({ page }) => {
+  test("TC-1.1: ホームページの表示", async ({ page }) => {
     await page.goto("/home");
 
     // Verify title is displayed
@@ -29,14 +29,14 @@ test.describe("1. Static Pages (Unauthenticated)", () => {
     await expect(page.locator("footer")).toBeVisible();
   });
 
-  test("TC-1.2: Root path redirect", async ({ page }) => {
+  test("TC-1.2: ルートパスのリダイレクト", async ({ page }) => {
     await page.goto("/");
 
     // Should redirect to /home
     await expect(page).toHaveURL("/home");
   });
 
-  test("TC-1.3: About page display", async ({ page }) => {
+  test("TC-1.3: Aboutページの表示", async ({ page }) => {
     await page.goto("/about");
 
     // Page should load without errors
@@ -47,7 +47,7 @@ test.describe("1. Static Pages (Unauthenticated)", () => {
     await expect(page.locator("footer")).toBeVisible();
   });
 
-  test("TC-1.4: Terms page display", async ({ page }) => {
+  test("TC-1.4: 利用規約ページの表示", async ({ page }) => {
     await page.goto("/terms");
 
     // Page should load without errors
@@ -58,7 +58,7 @@ test.describe("1. Static Pages (Unauthenticated)", () => {
     await expect(page.locator("footer")).toBeVisible();
   });
 
-  test("TC-1.5: Privacy policy page display", async ({ page }) => {
+  test("TC-1.5: プライバシーポリシーページの表示", async ({ page }) => {
     await page.goto("/privacy");
 
     // Page should load without errors

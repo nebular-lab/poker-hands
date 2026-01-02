@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("5. User Page", () => {
-  test("TC-5.1: User page display", async ({ page }) => {
+test.describe("5. ユーザーページ", () => {
+  test("TC-5.1: ユーザーページの表示", async ({ page }) => {
     // Note: This test requires a registered user "testuser" to exist
     await page.goto("/u/testuser");
 
@@ -26,7 +26,7 @@ test.describe("5. User Page", () => {
     }
   });
 
-  test("TC-5.2: Non-existent user page shows 404", async ({ page }) => {
+  test("TC-5.2: 存在しないユーザーページは404を表示", async ({ page }) => {
     await page.goto("/u/nonexistentuser12345xyz");
 
     // Should show 404 or "not found" indication
@@ -39,7 +39,7 @@ test.describe("5. User Page", () => {
     expect(is404).toBe(true);
   });
 
-  test("TC-5.3: Own user page access", async ({ page }) => {
+  test("TC-5.3: 自分のユーザーページへのアクセス", async ({ page }) => {
     // First, get the current user's ID from the user menu
     await page.goto("/home");
     await page.waitForLoadState("networkidle");

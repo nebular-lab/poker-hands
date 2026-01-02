@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("8. Session Management", () => {
-  test("TC-8.1: Session persistence", async ({ page, context }) => {
+test.describe("8. セッション管理", () => {
+  test("TC-8.1: セッション永続化", async ({ page, context }) => {
     await page.goto("/home");
     await page.waitForLoadState("networkidle");
 
@@ -26,7 +26,7 @@ test.describe("8. Session Management", () => {
     }
   });
 
-  test("TC-8.2: Multi-tab session sync", async ({ page, context }) => {
+  test("TC-8.2: 複数タブのセッション同期", async ({ page, context }) => {
     // Open first tab
     await page.goto("/home");
     await page.waitForLoadState("networkidle");

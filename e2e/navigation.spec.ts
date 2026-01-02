@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("9. Navigation", () => {
-  test("TC-9.1: Header navigation - logo click", async ({ page }) => {
+test.describe("9. ナビゲーション", () => {
+  test("TC-9.1: ヘッダーナビゲーション - ロゴクリック", async ({ page }) => {
     // Start at about page
     await page.goto("/about");
     await expect(page).toHaveURL("/about");
@@ -13,7 +13,7 @@ test.describe("9. Navigation", () => {
     await expect(page).toHaveURL("/home");
   });
 
-  test("TC-9.2: Footer links", async ({ page }) => {
+  test("TC-9.2: フッターリンク", async ({ page }) => {
     await page.goto("/home");
 
     // Click About link
@@ -29,7 +29,7 @@ test.describe("9. Navigation", () => {
     await expect(page).toHaveURL("/privacy");
   });
 
-  test("TC-9.3: Register form - terms link", async ({ page }) => {
+  test("TC-9.3: 登録フォーム - 利用規約リンク", async ({ page }) => {
     await page.goto("/register");
     await page.waitForLoadState("networkidle");
 
@@ -46,7 +46,7 @@ test.describe("9. Navigation", () => {
     }
   });
 
-  test("TC-9.4: Register form - privacy link", async ({ page }) => {
+  test("TC-9.4: 登録フォーム - プライバシーリンク", async ({ page }) => {
     await page.goto("/register");
     await page.waitForLoadState("networkidle");
 
@@ -64,12 +64,12 @@ test.describe("9. Navigation", () => {
   });
 });
 
-test.describe("9. Navigation (Unauthenticated)", () => {
+test.describe("9. ナビゲーション（未認証）", () => {
   test.beforeEach(async ({ context }) => {
     await context.clearCookies();
   });
 
-  test("Footer navigation while unauthenticated", async ({ page }) => {
+  test("未認証時のフッターナビゲーション", async ({ page }) => {
     await page.goto("/home");
 
     // Navigate through footer links

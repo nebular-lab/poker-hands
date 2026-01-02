@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("7. Logout", () => {
-  test("TC-7.1: Logout", async ({ page }) => {
+test.describe("7. ログアウト", () => {
+  test("TC-7.1: ログアウト", async ({ page }) => {
     await page.goto("/home");
     await page.waitForLoadState("networkidle");
 
@@ -36,7 +36,7 @@ test.describe("7. Logout", () => {
     }
   });
 
-  test("TC-7.2: Page access after logout", async ({ page }) => {
+  test("TC-7.2: ログアウト後のページアクセス", async ({ page }) => {
     await page.goto("/home");
     await page.waitForLoadState("networkidle");
 
