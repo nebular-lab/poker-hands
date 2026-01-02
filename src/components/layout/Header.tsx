@@ -40,10 +40,14 @@ export function Header({ user }: HeaderProps) {
 
   const handleLogout = async () => {
     setIsLoading(true);
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    router.push("/");
-    router.refresh();
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      router.push("/");
+      router.refresh();
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -53,7 +57,7 @@ export function Header({ user }: HeaderProps) {
           href="/"
           className="flex items-center gap-2 text-lg font-semibold"
         >
-          hand review note
+          Hand Review Note
         </Link>
 
         <nav className="flex items-center gap-1 sm:gap-2">

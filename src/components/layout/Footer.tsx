@@ -19,7 +19,7 @@ export function Footer() {
             </Link>
           </nav>
           <p className="text-sm text-muted-foreground">
-            &copy; {currentYear} PokerHandReview
+            &copy; {currentYear} Hand Review Note
           </p>
         </div>
       </div>
