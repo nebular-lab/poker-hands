@@ -9,16 +9,17 @@
  * - 2: HJ (Hijack)
  * - 3: LJ (Lojack)
  * - 4: MP (Middle Position)
- * - 5: MP2 (Middle Position 2)
- * - 6: EP (Early Position)
- * - 7: UTG (Under the Gun)
- * - 8: BB (Big Blind)
- * - 9: SB (Small Blind)
+ * - 5: UTG+2 (Under the Gun + 2, 10 players only)
+ * - 6: UTG+1 (Under the Gun + 1, 9+ players)
+ * - 7: UTG (Under the Gun, 6+ players)
+ * - 8: BB (Big Blind, always present)
+ * - 9: SB (Small Blind, always present)
  */
 export type Position = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 /**
  * Position name mapping
+ * Based on data-model.md specification
  */
 export const POSITION_NAMES = {
   0: "BTN",
@@ -26,8 +27,8 @@ export const POSITION_NAMES = {
   2: "HJ",
   3: "LJ",
   4: "MP",
-  5: "MP2",
-  6: "EP",
+  5: "UTG+2",
+  6: "UTG+1",
   7: "UTG",
   8: "BB",
   9: "SB",
@@ -36,20 +37,27 @@ export const POSITION_NAMES = {
 export type PositionName = (typeof POSITION_NAMES)[Position];
 
 /**
- * Valid positions based on player count (2-10 players)
- * Returns array of valid Position values for given player count
+ * Player count (2-10 players)
  */
-export const VALID_POSITIONS_BY_PLAYER_COUNT: Record<number, Position[]> = {
-  2: [0, 8], // Heads-up: BTN, BB (BTN is also SB)
-  3: [0, 8, 9], // 3-handed: BTN, BB, SB
-  4: [0, 1, 8, 9], // 4-handed: BTN, CO, BB, SB
-  5: [0, 1, 2, 8, 9], // 5-handed
-  6: [0, 1, 2, 3, 8, 9], // 6-max
-  7: [0, 1, 2, 3, 4, 8, 9],
-  8: [0, 1, 2, 3, 4, 5, 8, 9],
-  9: [0, 1, 2, 3, 4, 5, 6, 8, 9], // 9-max
-  10: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], // Full ring
-};
+export type PlayerCount = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+
+/**
+ * Valid positions based on player count (2-10 players)
+ * Array is in preflop action order (UTG acts first, then proceeds clockwise)
+ * Based on data-model.md specification
+ */
+export const VALID_POSITIONS_BY_PLAYER_COUNT: Record<PlayerCount, Position[]> =
+  {
+    2: [9, 8], // Heads-up: SB, BB (no BTN)
+    3: [0, 9, 8], // 3-handed: BTN, SB, BB
+    4: [1, 0, 9, 8], // 4-handed: CO, BTN, SB, BB
+    5: [2, 1, 0, 9, 8], // 5-handed: HJ, CO, BTN, SB, BB
+    6: [7, 2, 1, 0, 9, 8], // 6-max: UTG, HJ, CO, BTN, SB, BB
+    7: [7, 3, 2, 1, 0, 9, 8], // 7-handed: UTG, LJ, HJ, CO, BTN, SB, BB
+    8: [7, 4, 3, 2, 1, 0, 9, 8], // 8-handed: UTG, MP, LJ, HJ, CO, BTN, SB, BB
+    9: [7, 6, 4, 3, 2, 1, 0, 9, 8], // 9-max: UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB
+    10: [7, 6, 5, 4, 3, 2, 1, 0, 9, 8], // Full ring: UTG, UTG+1, UTG+2, MP, LJ, HJ, CO, BTN, SB, BB
+  };
 
 /**
  * Visibility options for hands
