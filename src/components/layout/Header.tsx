@@ -45,7 +45,7 @@ export function Header({ user }: HeaderProps) {
     <header className="border-b border-border bg-background">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
         <Link
-          href={user?.userId ? `/u/${user.userId}` : "/"}
+          href={user?.userId ? `/u/${user.userId}` : "/home"}
           className="flex items-center gap-2 text-lg font-semibold"
         >
           Hand Review Note

@@ -6,7 +6,7 @@ export default async function RegisterPage() {
   const result = await getAuthenticatedUser();
 
   if (!result.success || !result.data) {
-    redirect("/");
+    redirect("/home");
   }
 
   const user = result.data;

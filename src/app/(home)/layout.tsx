@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
+import { SimpleHeader } from "@/components/layout/SimpleHeader";
 import { getAuthenticatedUser } from "@/server/lib/auth";
 
 export default async function HomeLayout({
@@ -10,18 +10,9 @@ export default async function HomeLayout({
   const userResult = await getAuthenticatedUser();
   const user = userResult.success ? userResult.data : null;
 
-  // 認証済み＋未登録 → 登録ページへ
-  if (user && !user.userId) {
-    redirect("/register");
-  }
-
-  // 登録済みユーザーはユーザーページへ
-  if (user?.userId) {
-    redirect(`/u/${user.userId}`);
-  }
-
   return (
     <>
+      <SimpleHeader user={user} />
       <main className="flex-1">{children}</main>
       <Footer />
     </>

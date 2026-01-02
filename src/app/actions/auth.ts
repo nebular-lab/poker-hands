@@ -129,5 +129,5 @@ export async function logout(): Promise<ActionResult<void>> {
 export async function logoutAndRedirect(): Promise<never> {
   const client = await createClient();
   await client.auth.signOut();
-  redirect("/");
+  redirect("/home");
 }

@@ -9,14 +9,14 @@ export default async function AuthLayout({
   const result = await checkUserRegistration();
 
   if (!result.success) {
-    redirect("/");
+    redirect("/home");
   }
 
   const { isAuthenticated, isRegistered, userId } = result.data;
 
   // 未認証ユーザーはホームへ
   if (!isAuthenticated) {
-    redirect("/");
+    redirect("/home");
   }
 
   // 登録済みユーザーはユーザーページへ

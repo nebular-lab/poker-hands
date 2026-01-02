@@ -13,7 +13,7 @@ export default async function ProtectedLayout({
 
   // 未認証ユーザーはホームへ
   if (!user) {
-    redirect("/");
+    redirect("/home");
   }
 
   // 認証済み＋未登録 → 登録ページへ
