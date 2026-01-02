@@ -58,7 +58,7 @@ describe("users actions", () => {
 
       const result = await registerUser({
         userId: "completeduser",
-        displayName: "Completed User",
+        displayName: "完了ユーザ",
         termsAgreed: true,
         privacyAgreed: true,
       });
@@ -66,7 +66,7 @@ describe("users actions", () => {
       expect(result.success).toBe(true);
       if (result.success) {
         expect(result.data.userId).toBe("completeduser");
-        expect(result.data.displayName).toBe("Completed User");
+        expect(result.data.displayName).toBe("完了ユーザ");
       }
     });
 
@@ -78,7 +78,7 @@ describe("users actions", () => {
       await createTestUser({
         id: authId1,
         userId: "existinguser",
-        displayName: "Existing User",
+        displayName: "既存ユーザ",
       });
 
       // Try to register with same userId
@@ -87,7 +87,7 @@ describe("users actions", () => {
 
       const result = await registerUser({
         userId: "existinguser",
-        displayName: "Another User",
+        displayName: "別ユーザ",
         termsAgreed: true,
         privacyAgreed: true,
       });
