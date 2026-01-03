@@ -14,13 +14,13 @@ export async function getAuthUser(): Promise<User | null> {
     } = await client.auth.getUser();
 
     if (error) {
-      console.warn("Auth error:", error.message);
+      // Auth session missing is expected when user is not logged in
       return null;
     }
 
     return user;
-  } catch (error) {
-    console.warn("Failed to get auth user:", error);
+  } catch {
+    // Dynamic server usage errors are expected during static rendering
     return null;
   }
 }
