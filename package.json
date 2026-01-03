@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "dev:test": "set -a && . ./.env.test && set +a && next dev --turbopack --port 3001",
     "build": "next build",
+    "build:test": "set -a && . ./.env.test && set +a && next build",
     "start": "next start",
+    "start:test": "set -a && . ./.env.test && set +a && next start --port 3001",
     "check": "biome check .",
     "fix": "biome check --write .",
     "typecheck": "tsc --noEmit",

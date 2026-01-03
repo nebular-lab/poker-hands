@@ -52,9 +52,9 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: "pnpm run dev:test",
+    command: "pnpm run build:test && pnpm run start:test",
     url: "http://localhost:3001",
     reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
+    timeout: 180 * 1000, // ビルド時間を考慮して延長
   },
 });
