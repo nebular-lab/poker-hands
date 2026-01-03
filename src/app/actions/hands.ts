@@ -100,6 +100,11 @@ export interface HandSummary {
     userId: string;
     displayName: string;
   };
+  // タグ表示用の情報
+  preflopRaiseCount: number;
+  hasFlopOrLater: boolean;
+  heroHand: string | null;
+  board: string | null;
 }
 
 export interface HandDetail extends HandSummary {
@@ -353,7 +358,7 @@ export async function getUserHands(
     });
     const total = allHands.length;
 
-    // Get paginated hands
+    // Get paginated hands with players and streets
     const handRecords = await db.query.hands.findMany({
       where: whereCondition,
       orderBy: [desc(hands.createdAt)],
@@ -361,6 +366,12 @@ export async function getUserHands(
       offset,
       with: {
         author: true,
+        players: true,
+        streets: {
+          with: {
+            actions: true,
+          },
+        },
       },
     });
 
@@ -369,21 +380,57 @@ export async function getUserHands(
       ? handRecords.slice(0, pageSize)
       : handRecords;
 
-    const handSummaries: HandSummary[] = handsToReturn.map((h) => ({
-      id: h.id,
-      visibility: h.visibility as Visibility,
-      smallBlind: h.smallBlind ? Number(h.smallBlind) : null,
-      bigBlind: h.bigBlind ? Number(h.bigBlind) : null,
-      ante: h.ante ? Number(h.ante) : null,
-      playerCount: h.playerCount,
-      heroPosition: h.heroPosition,
-      createdAt: h.createdAt,
-      updatedAt: h.updatedAt,
-      author: {
-        userId: h.author.userId ?? "",
-        displayName: h.author.displayName,
-      },
-    }));
+    const handSummaries: HandSummary[] = handsToReturn.map((h) => {
+      // preflopのレイズ回数をカウント
+      const preflopStreet = h.streets.find((s) => s.type === "preflop");
+      const preflopRaiseCount = preflopStreet
+        ? preflopStreet.actions.filter(
+            (a) => a.action === "raise" || a.action === "allin",
+          ).length
+        : 0;
+
+      // flopに進んだかどうか
+      const hasFlopOrLater = h.streets.some(
+        (s) => s.type === "flop" || s.type === "turn" || s.type === "river",
+      );
+
+      // heroのカードを取得
+      const heroPlayer =
+        h.heroPosition !== null
+          ? h.players.find((p) => p.position === h.heroPosition)
+          : null;
+      const heroHand = heroPlayer?.hand ?? null;
+
+      // ボードを取得（flop, turn, riverのboardを結合）
+      const boardParts: string[] = [];
+      for (const streetType of ["flop", "turn", "river"] as const) {
+        const street = h.streets.find((s) => s.type === streetType);
+        if (street?.board) {
+          boardParts.push(street.board);
+        }
+      }
+      const board = boardParts.length > 0 ? boardParts.join("") : null;
+
+      return {
+        id: h.id,
+        visibility: h.visibility as Visibility,
+        smallBlind: h.smallBlind ? Number(h.smallBlind) : null,
+        bigBlind: h.bigBlind ? Number(h.bigBlind) : null,
+        ante: h.ante ? Number(h.ante) : null,
+        playerCount: h.playerCount,
+        heroPosition: h.heroPosition,
+        createdAt: h.createdAt,
+        updatedAt: h.updatedAt,
+        author: {
+          userId: h.author.userId ?? "",
+          displayName: h.author.displayName,
+        },
+        preflopRaiseCount,
+        hasFlopOrLater,
+        heroHand,
+        board,
+      };
+    });
 
     return ok({
       hands: handSummaries,
@@ -445,6 +492,36 @@ export async function getHandDetail(
         streetOrder.indexOf(b.type as StreetType),
     );
 
+    // preflopのレイズ回数をカウント
+    const preflopStreet = hand.streets.find((s) => s.type === "preflop");
+    const preflopRaiseCount = preflopStreet
+      ? preflopStreet.actions.filter(
+          (a) => a.action === "raise" || a.action === "allin",
+        ).length
+      : 0;
+
+    // flopに進んだかどうか
+    const hasFlopOrLater = hand.streets.some(
+      (s) => s.type === "flop" || s.type === "turn" || s.type === "river",
+    );
+
+    // heroのカードを取得
+    const heroPlayer =
+      hand.heroPosition !== null
+        ? hand.players.find((p) => p.position === hand.heroPosition)
+        : null;
+    const heroHand = heroPlayer?.hand ?? null;
+
+    // ボードを取得（flop, turn, riverのboardを結合）
+    const boardParts: string[] = [];
+    for (const st of ["flop", "turn", "river"] as const) {
+      const street = hand.streets.find((s) => s.type === st);
+      if (street?.board) {
+        boardParts.push(street.board);
+      }
+    }
+    const board = boardParts.length > 0 ? boardParts.join("") : null;
+
     const handDetail: HandDetail = {
       id: hand.id,
       visibility: hand.visibility as Visibility,
@@ -460,6 +537,10 @@ export async function getHandDetail(
         userId: hand.author.userId ?? "",
         displayName: hand.author.displayName,
       },
+      preflopRaiseCount,
+      hasFlopOrLater,
+      heroHand,
+      board,
       players: hand.players.map((p) => ({
         id: p.id,
         position: p.position as Position,
