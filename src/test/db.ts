@@ -16,25 +16,18 @@ const testClient = postgres(connectionString, {
 export const testDb = drizzle(testClient, { schema });
 
 /**
- * Check if test database is available
- */
-export async function isTestDatabaseAvailable(): Promise<boolean> {
-  try {
-    await testClient`SELECT 1`;
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Setup test database
+ * Setup test database - throws if database is not available
  */
 export async function setupTestDatabase(): Promise<void> {
-  const isAvailable = await isTestDatabaseAvailable();
-  if (!isAvailable) {
-    console.warn(
-      "\n⚠️  Test database is not available. Run `pnpm supabase:test:start` first.\n",
+  try {
+    await testClient`SELECT 1`;
+  } catch (error) {
+    const dbPort = process.env.SUPABASE_DB_PORT || 54332;
+    throw new Error(
+      `\n❌ Test database is not available on port ${dbPort}.\n` +
+        `   Run the following commands:\n` +
+        `   1. pnpm supabase stop\n` +
+        `   2. pnpm supabase:test:start\n`,
     );
   }
 }
